@@ -1,0 +1,30 @@
+-- Name: Processing Days Ranking
+-- Student ID: 29342
+-- Group: B
+-- Project: Immigration Management System
+
+-- Business question:
+-- Which destinations have the highest average visa processing time?
+
+WITH DESTINATION_TIMES AS (
+    SELECT
+        D.DESTINATION_NAME,
+        ROUND(AVG(VA.PROCESSING_DAYS), 2) AS AVG_PROCESSING_DAYS
+    FROM DESTINATION D
+    JOIN VISA_ACCESS VA
+        ON D.DESTINATION_ID = VA.DESTINATION_ID
+    GROUP BY D.DESTINATION_NAME
+),
+RANKED_DESTINATIONS AS (
+    SELECT
+        DESTINATION_NAME,
+        AVG_PROCESSING_DAYS,
+        DENSE_RANK() OVER (
+            ORDER BY AVG_PROCESSING_DAYS DESC
+        ) AS TIME_RANK
+    FROM DESTINATION_TIMES
+)
+SELECT *
+FROM RANKED_DESTINATIONS
+WHERE TIME_RANK <= 10
+ORDER BY TIME_RANK, DESTINATION_NAME;

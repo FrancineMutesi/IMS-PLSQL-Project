@@ -1,0 +1,24 @@
+- Name: Passport Destination Ranking
+-- Student ID: 29342
+-- Group: B
+-- Project: Immigration Management System
+
+-- Business question:
+-- Which destinations are most accessible for each passport?
+
+SELECT
+    P.PASSPORT_NAME,
+    D.DESTINATION_NAME,
+    COUNT(VA.ACCESS_ID) AS VISA_RECORDS,
+    ROW_NUMBER() OVER (
+        PARTITION BY P.PASSPORT_NAME
+        ORDER BY COUNT(VA.ACCESS_ID) DESC,
+                 D.DESTINATION_NAME
+    ) AS DESTINATION_RANK
+FROM PASSPORT P
+JOIN VISA_ACCESS VA
+    ON P.PASSPORT_ID = VA.PASSPORT_ID
+JOIN DESTINATION D
+    ON VA.DESTINATION_ID = D.DESTINATION_ID
+GROUP BY P.PASSPORT_NAME, D.DESTINATION_NAME
+ORDER BY P.PASSPORT_NAME, DESTINATION_RANK;
