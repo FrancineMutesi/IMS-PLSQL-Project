@@ -1,0 +1,35 @@
+IMMIGRATION MANAGEMENT SYSTEM
+PHASE VI – SQL TRACE AND TKPROF COMPARISON
+Student ID: 29342
+Group: B
+
+TRANSACTION 1
+Query: Group VISA_ACCESS records by DESTINATION_ID.
+Rows returned: 206
+Rows scanned: 41,000
+CPU time: 0.01 seconds
+Elapsed time: 0.04 seconds
+Consistent reads: 249
+Physical reads: 0
+Execution plan: TABLE ACCESS FULL followed by SORT GROUP BY.
+
+TRANSACTION 2
+Query: Group VISA_ACCESS records by STATUS_ID.
+Rows returned: 7
+Rows scanned: 41,000
+CPU time: 0.00 seconds
+Elapsed time: 0.00 seconds
+Consistent reads: 249
+Physical reads: 0
+Execution plan: TABLE ACCESS FULL followed by SORT GROUP BY.
+
+COMPARISON
+Both queries scanned 41,000 records and used the same execution-plan operations.
+Transaction 1 returned 206 grouped results, while Transaction 2 returned 7.
+Transaction 2 recorded lower elapsed time.
+Both reports recorded zero physical reads.
+
+CONCLUSION
+SQL Trace and TKPROF successfully captured and formatted two different
+database query workloads. The reports demonstrate how Oracle execution
+statistics can be used to examine and compare query performance.
