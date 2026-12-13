@@ -41,7 +41,5 @@ Note: The original dataset has not been modified or cleaned. Missing values will
 
 Duplicate Records:
 
-Duplicate passport–destination combinations have not yet been conclusively verified. No duplicate records have been removed or modified. Duplicate checking and any required cleaning will be handled during the data preparation stage.
-
-
+No duplicate passport-destination combinations were found in the implemented 41,000-record VISA_ACCESS table. All 41,000 combinations were unique. No duplicate records were removed.
 
